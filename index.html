@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PowerZone Fitness Cluj — Sală de Sport & Gym</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #000000;
+      --surface: #0f0f0f;
+      --surface2: #1a1a1a;
+      --surface3: #242424;
+      --accent: #ff3d00;
+      --accent2: #ff6b35;
+      --accent-glow: rgba(255, 61, 0, 0.4);
+      --white: #ffffff;
+      --gray: #a0a0a0;
+      --light-gray: #d0d0d0;
+      --border: #2a2a2a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Roboto', sans-serif;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* ── DEMO BANNER ── */
+    #demo-banner {
+      background: linear-gradient(135deg, #1e3a5f, #2563eb);
+      color: white;
+      text-align: center;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-family: sans-serif;
+      position: sticky;
+      top: 0;
+      z-index: 99999;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 42px;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 18px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease;
+    }
+    nav.scrolled {
+      background: rgba(0,0,0,0.97);
+      padding: 12px 5%;
+      box-shadow: 0 2px 30px rgba(255,61,0,0.15);
+      backdrop-filter: blur(12px);
+    }
+    .nav-logo {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--light-gray);
+      text-decoration: none;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--accent);
+      color: var(--white) !important;
+      padding: 10px 24px;
+      border-radius: 2px;
+      font-weight: 700 !important;
+      transition: background 0.2s, transform 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--accent2) !important; transform: translateY(-2px); }
+    .nav-cta::after { display: none !important; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--white);
+      transition: transform 0.3s;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, #000000 0%, #1a0500 40%, #2d0a00 70%, #000000 100%);
+      z-index: 0;
+    }
+    .hero-diagonal {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        rgba(255,61,0,0.18) 0%,
+        transparent 55%,
+        rgba(255,61,0,0.06) 100%
+      );
+      animation: diagonalPulse 6s ease-in-out infinite alternate;
+      z-index: 1;
+    }
+    @keyframes diagonalPulse {
+      from { opacity: 0.6; }
+      to { opacity: 1; }
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,61,0,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,61,0,0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 5%;
+      max-width: 750px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,61,0,0.15);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      padding: 6px 16px;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.2s forwards;
+    }
+    .hero-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 0.95;
+      letter-spacing: -1px;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.4s forwards;
+    }
+    .hero-title .accent { color: var(--accent); }
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--gray);
+      line-height: 1.7;
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.6s forwards;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.8s forwards;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+      padding: 16px 40px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: var(--accent2);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px var(--accent-glow);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 16px 40px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 2px;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-3px);
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 5%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gray);
+      font-size: 0.8rem;
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeUp 0.7s 1.2s forwards;
+    }
+    .hero-scroll-line {
+      width: 40px;
+      height: 1px;
+      background: var(--accent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%, 100% { width: 40px; opacity: 1; }
+      50% { width: 70px; opacity: 0.5; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── STATS ── */
+    #stats {
+      background: var(--surface);
+      padding: 60px 5%;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+    .stat-item {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface2);
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-item::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+    .stat-item:hover::before { transform: scaleX(1); }
+    .stat-item:hover { background: var(--surface3); }
+    .stat-number {
+      font-family: 'Oswald', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stat-suffix {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2rem;
+      color: var(--accent);
+    }
+    .stat-label {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-family: 'Oswald', sans-serif;
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 100px 5%; }
+    .section-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .section-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+    .section-subtitle {
+      color: var(--gray);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      max-width: 600px;
+    }
+    .section-header { margin-bottom: 60px; }
+    .text-accent { color: var(--accent); }
+
+    /* ── DESPRE ── */
+    #despre {
+      background: var(--black);
+    }
+    .despre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .despre-visual {
+      position: relative;
+    }
+    .despre-photo {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: linear-gradient(135deg, #ff3d00 0%, #ff6b35 40%, #1a0500 100%);
+      border-radius: 4px;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 1px;
+    }
+    .despre-accent-box {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 120px;
+      height: 120px;
+      background: var(--accent);
+      border-radius: 2px;
+      z-index: -1;
+    }
+    .despre-text { padding-left: 20px; }
+    .despre-text p {
+      color: var(--gray);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    .despre-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      background: var(--surface2);
+      border-radius: 4px;
+      border-left: 3px solid var(--accent);
+    }
+    .feature-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .feature-text { font-size: 0.9rem; color: var(--light-gray); font-weight: 500; }
+
+    /* ── PROGRAME ── */
+    #programe {
+      background: var(--surface);
+    }
+    .programe-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .program-card {
+      background: var(--surface2);
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .program-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid transparent;
+      border-radius: 0;
+      background: linear-gradient(var(--surface2), var(--surface2)) padding-box,
+                  linear-gradient(135deg, var(--accent), #ff6b35, var(--accent)) border-box;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .program-card:hover::before { opacity: 1; }
+    .program-card:hover { background: var(--surface3); }
+    @keyframes borderRotate {
+      0% { background: linear-gradient(var(--surface3), var(--surface3)) padding-box,
+                       linear-gradient(0deg, var(--accent), #ff6b35) border-box; }
+      100% { background: linear-gradient(var(--surface3), var(--surface3)) padding-box,
+                          linear-gradient(360deg, var(--accent), #ff6b35) border-box; }
+    }
+    .program-icon {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .program-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .program-desc {
+      color: var(--gray);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .program-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .program-meta span::before {
+      margin-right: 4px;
+    }
+
+    /* ── ANTRENORI ── */
+    #antrenori {
+      background: var(--black);
+    }
+    .antrenori-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .antrenor-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .antrenor-photo {
+      width: 100%;
+      aspect-ratio: 3/4;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+      position: relative;
+      transition: transform 0.4s ease;
+    }
+    .antrenor-card:hover .antrenor-photo { transform: scale(1.03); }
+    .antrenor-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 50%);
+    }
+    .antrenor-photo-1 { background: linear-gradient(135deg, #1a0500 0%, #ff3d00 60%, #ff6b35 100%); }
+    .antrenor-photo-2 { background: linear-gradient(135deg, #0a0a1a 0%, #4a00e0 60%, #8e2de2 100%); }
+    .antrenor-photo-3 { background: linear-gradient(135deg, #003300 0%, #00b09b 60%, #96c93d 100%); }
+    .antrenor-info {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+    .antrenor-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .antrenor-role {
+      color: var(--accent);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-family: 'Oswald', sans-serif;
+    }
+    .antrenor-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface2);
+      padding: 24px;
+      transform: translateY(100%);
+      transition: transform 0.4s ease;
+      z-index: 3;
+    }
+    .antrenor-card:hover .antrenor-overlay { transform: translateY(0); }
+    .antrenor-desc {
+      font-size: 0.85rem;
+      color: var(--light-gray);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .antrenor-spec {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .spec-tag {
+      background: rgba(255,61,0,0.15);
+      color: var(--accent);
+      border: 1px solid rgba(255,61,0,0.3);
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 2px;
+    }
+
+    /* ── ABONAMENTE ── */
+    #abonamente {
+      background: var(--surface);
+    }
+    .abonamente-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .abonament-card {
+      background: var(--surface2);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .abonament-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .abonament-card.featured {
+      border: 2px solid var(--accent);
+      transform: scale(1.04);
+    }
+    .abonament-card.featured:hover {
+      transform: scale(1.04) translateY(-8px);
+      box-shadow: 0 20px 60px var(--accent-glow);
+    }
+    .featured-badge {
+      background: var(--accent);
+      color: var(--white);
+      text-align: center;
+      padding: 8px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .abonament-header {
+      padding: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .abonament-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gray);
+      margin-bottom: 12px;
+    }
+    .abonament-price {
+      font-family: 'Oswald', sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+    }
+    .abonament-price .currency { font-size: 1.5rem; vertical-align: top; margin-top: 8px; display: inline-block; color: var(--accent); }
+    .abonament-price .period { font-size: 1rem; color: var(--gray); font-weight: 400; }
+    .abonament-body {
+      padding: 32px;
+    }
+    .abonament-features {
+      list-style: none;
+      margin-bottom: 32px;
+    }
+    .abonament-features li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--light-gray);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .abonament-features li::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .abonament-features li.disabled {
+      opacity: 0.3;
+      text-decoration: line-through;
+    }
+    .abonament-features li.disabled::before { content: '✗'; color: var(--gray); }
+
+    /* ── ORAR ── */
+    #orar {
+      background: var(--black);
+    }
+    .orar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+    }
+    .orar-day {
+      background: var(--surface2);
+    }
+    .orar-day-header {
+      background: var(--surface3);
+      padding: 14px 8px;
+      text-align: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+    }
+    .orar-slot {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      text-align: center;
+      color: var(--light-gray);
+      transition: background 0.2s;
+    }
+    .orar-slot:hover { background: var(--surface3); }
+    .orar-slot.highlight {
+      background: rgba(255,61,0,0.1);
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .orar-slot .time { font-family: 'Oswald', sans-serif; font-size: 0.9rem; display: block; }
+    .orar-slot .class-name { display: block; font-size: 0.75rem; color: var(--gray); margin-top: 2px; }
+
+    /* ── TESTIMONIALE ── */
+    #testimoniale {
+      background: var(--surface);
+    }
+    .testimoniale-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: var(--surface3);
+      padding: 32px;
+      border-radius: 4px;
+      border-top: 3px solid var(--accent);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+    }
+    .stars { color: var(--accent); font-size: 1.1rem; margin-bottom: 16px; letter-spacing: 2px; }
+    .testimonial-text {
+      color: var(--light-gray);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+    .testimonial-text::before { content: '"'; color: var(--accent); font-size: 2rem; line-height: 0; vertical-align: -0.5rem; }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .avatar-1 { background: linear-gradient(135deg, #ff3d00, #ff6b35); }
+    .avatar-2 { background: linear-gradient(135deg, #4a00e0, #8e2de2); }
+    .avatar-3 { background: linear-gradient(135deg, #00b09b, #96c93d); }
+    .author-name {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .author-since { color: var(--gray); font-size: 0.8rem; }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--black);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .contact-info-block { margin-bottom: 36px; }
+    .contact-info-block h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .contact-info-block p {
+      color: var(--light-gray);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+    .contact-info-block a {
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-info-block a:hover { color: var(--accent); }
+    .program-table { width: 100%; border-collapse: collapse; }
+    .program-table tr { border-bottom: 1px solid var(--border); }
+    .program-table td {
+      padding: 10px 0;
+      font-size: 0.9rem;
+      color: var(--light-gray);
+    }
+    .program-table td:last-child { text-align: right; color: var(--gray); }
+    .program-table tr.today td { color: var(--accent); font-weight: 500; }
+    .map-container {
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 60px 5% 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 50px;
+    }
+    .footer-logo {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+    .footer-logo span { color: var(--accent); }
+    .footer-desc {
+      color: var(--gray);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .social-links {
+      display: flex;
+      gap: 12px;
+    }
+    .social-link {
+      width: 38px;
+      height: 38px;
+      background: var(--surface3);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .social-link:hover { background: var(--accent); border-color: var(--accent); }
+    .footer-col h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .footer-links {
+      list-style: none;
+    }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p {
+      color: var(--gray);
+      font-size: 0.85rem;
+    }
+
+    /* ── REVEAL ANIMATION ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ── MOBILE NAV ── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.97);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: var(--white);
+      text-decoration: none;
+      font-family: 'Oswald', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+    .mobile-menu a:hover { color: var(--accent); }
+    .mobile-close {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--white);
+      background: none;
+      border: none;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .despre-grid { grid-template-columns: 1fr; gap: 40px; }
+      .despre-text { padding-left: 0; }
+      .programe-grid { grid-template-columns: repeat(2, 1fr); }
+      .orar-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .antrenori-grid { grid-template-columns: repeat(2, 1fr); }
+      .abonamente-grid { grid-template-columns: 1fr; }
+      .abonament-card.featured { transform: none; }
+      .testimoniale-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .orar-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 600px) {
+      section { padding: 70px 5%; }
+      .programe-grid { grid-template-columns: 1fr; }
+      .antrenori-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .orar-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .despre-features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ DEMO BANNER ═══ -->
+<style>
+  @media (max-width: 600px) {
+    #demo-banner { padding: 8px 10px !important; font-size: 13px !important; }
+    #demo-banner .hide-on-mobile { display: none !important; }
+    #nav { top: 34px !important; }
+  }
+</style>
+<div id="demo-banner" style="
+  background: linear-gradient(135deg, #1e3a5f, #2563eb);
+  color: white;
+  text-align: center;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-family: sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 99999;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+">
+  🌐 <strong>Site demo</strong>
+  <span class="hide-on-mobile"> — Acesta este un exemplu de cum ar putea arăta site-ul afacerii dvs. &nbsp;|&nbsp; <span style="opacity:0.85;">Design personalizat · Livrat în 3-5 zile · Prețuri accesibile</span></span>
+</div>
+
+<!-- ═══ MOBILE MENU ═══ -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <a href="#despre" onclick="toggleMenu()">Despre</a>
+  <a href="#programe" onclick="toggleMenu()">Programe</a>
+  <a href="#antrenori" onclick="toggleMenu()">Antrenori</a>
+  <a href="#abonamente" onclick="toggleMenu()">Abonamente</a>
+  <a href="#orar" onclick="toggleMenu()">Orar</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">Power<span>Zone</span></a>
+  <ul class="nav-links">
+    <li><a href="#despre">Despre</a></li>
+    <li><a href="#programe">Programe</a></li>
+    <li><a href="#antrenori">Antrenori</a></li>
+    <li><a href="#abonamente">Abonamente</a></li>
+    <li><a href="#orar">Orar</a></li>
+    <li><a href="#contact" class="nav-cta">Începe Acum</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-diagonal"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <span class="hero-badge">Cluj-Napoca · Est. 2013</span>
+    <h1 class="hero-title">
+      Forjează-ți<br><span class="accent">Limitele</span>
+    </h1>
+    <p class="hero-subtitle">
+      PowerZone Fitness — unde echipamentele de top, antrenorii certificați și
+      o comunitate motivată se reunesc pentru a transforma corpul și mentalul tău.
+    </p>
+    <div class="hero-buttons">
+      <a href="#abonamente" class="btn-primary">Alege Abonamentul</a>
+      <a href="#programe" class="btn-outline">Vezi Programele</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-number"><span class="counter" data-target="1200">0</span><span class="stat-suffix">+</span></div>
+      <div class="stat-label">Membri Activi</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <div class="stat-number"><span class="counter" data-target="12">0</span><span class="stat-suffix"></span></div>
+      <div class="stat-label">Ani de Experiență</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <div class="stat-number"><span class="counter" data-target="18">0</span><span class="stat-suffix"></span></div>
+      <div class="stat-label">Clase de Grup / Săpt.</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <div class="stat-number"><span class="counter" data-target="8">0</span><span class="stat-suffix"></span></div>
+      <div class="stat-label">Antrenori Certificați</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DESPRE ═══ -->
+<section id="despre">
+  <div class="despre-grid">
+    <div class="despre-visual reveal">
+      <div class="despre-photo">📷 Sala PowerZone Fitness</div>
+      <div class="despre-accent-box"></div>
+    </div>
+    <div class="despre-text reveal reveal-delay-2">
+      <span class="section-label">Povestea noastră</span>
+      <h2 class="section-title">Pasiunea pentru<br><span class="text-accent">Performanță</span></h2>
+      <p>
+        Fondată în 2013 de Andrei Coman, fost atlet de performanță, PowerZone Fitness a crescut
+        din pasiunea pentru mișcare și dorința de a crea un spațiu unde fiecare persoană —
+        indiferent de nivel — să se simtă binevenită și motivată.
+      </p>
+      <p>
+        Cu peste 800 mp de sală echipată cu aparatele cele mai moderne, zone dedicate
+        cardio, free weights, CrossFit și clase de grup, oferim tot ce ai nevoie
+        pentru a-ți atinge obiectivele.
+      </p>
+      <div class="despre-features">
+        <div class="feature-item">
+          <span class="feature-icon">🏋️</span>
+          <span class="feature-text">800 mp echipament premium</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🔒</span>
+          <span class="feature-text">Acces 24/7 cu card</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🚿</span>
+          <span class="feature-text">Vestiare & dușuri moderne</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">📊</span>
+          <span class="feature-text">Analiză corporală gratuită</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROGRAME ═══ -->
+<section id="programe">
+  <div class="section-header reveal">
+    <span class="section-label">Ce oferim</span>
+    <h2 class="section-title">Programe <span class="text-accent">Specializate</span></h2>
+    <p class="section-subtitle">
+      De la sala de forță la clase de grup, avem programe pentru toate obiectivele și nivelurile.
+    </p>
+  </div>
+  <div class="programe-grid">
+    <div class="program-card reveal">
+      <span class="program-icon">🏋️</span>
+      <h3 class="program-title">Forță & Hipertrofie</h3>
+      <p class="program-desc">
+        Programe personalizate de antrenament cu greutăți, axate pe creșterea masei musculare
+        și a forței maxime. Echipament profesional Technogym.
+      </p>
+      <div class="program-meta">
+        <span>⏱ 60-90 min</span>
+        <span>📈 Toate nivelurile</span>
+      </div>
+    </div>
+    <div class="program-card reveal reveal-delay-1">
+      <span class="program-icon">🔥</span>
+      <h3 class="program-title">CrossFit & HIIT</h3>
+      <p class="program-desc">
+        Antrenamente funcționale de intensitate ridicată care combină forța, rezistența
+        și mobilitatea. Arde grăsimea eficient în 45 minute.
+      </p>
+      <div class="program-meta">
+        <span>⏱ 45 min</span>
+        <span>📈 Intermediar–Avansat</span>
+      </div>
+    </div>
+    <div class="program-card reveal reveal-delay-2">
+      <span class="program-icon">🧘</span>
+      <h3 class="program-title">Yoga & Stretching</h3>
+      <p class="program-desc">
+        Clase de yoga Hatha și Vinyasa, plus sesiuni de stretching profund pentru
+        recuperare, flexibilitate și echilibru mental.
+      </p>
+      <div class="program-meta">
+        <span>⏱ 60 min</span>
+        <span>📈 Începători–Intermediar</span>
+      </div>
+    </div>
+    <div class="program-card reveal reveal-delay-1">
+      <span class="program-icon">🚴</span>
+      <h3 class="program-title">Cycling Indoor</h3>
+      <p class="program-desc">
+        Ciclism pe biciclete Technogym cu monitorizare cardio în timp real.
+        Clase de grup cu muzică energizantă și instructori motivanți.
+      </p>
+      <div class="program-meta">
+        <span>⏱ 45 min</span>
+        <span>📈 Toate nivelurile</span>
+      </div>
+    </div>
+    <div class="program-card reveal reveal-delay-2">
+      <span class="program-icon">🥊</span>
+      <h3 class="program-title">Box & Kickbox Fitness</h3>
+      <p class="program-desc">
+        Antrenamente de arte marțiale adaptate fitness-ului, fără contact.
+        Tonifiere completă, cardio intens și eliberare de stres.
+      </p>
+      <div class="program-meta">
+        <span>⏱ 60 min</span>
+        <span>📈 Toate nivelurile</span>
+      </div>
+    </div>
+    <div class="program-card reveal reveal-delay-3">
+      <span class="program-icon">💪</span>
+      <h3 class="program-title">Personal Training</h3>
+      <p class="program-desc">
+        Ședințe 1-la-1 cu antrenor certificat, plan nutrițional inclus,
+        monitorizare progres și suport constant pe WhatsApp.
+      </p>
+      <div class="program-meta">
+        <span>⏱ 60 min</span>
+        <span>📈 Personalizat</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ANTRENORI ═══ -->
+<section id="antrenori">
+  <div class="section-header reveal">
+    <span class="section-label">Echipa noastră</span>
+    <h2 class="section-title">Antrenorii <span class="text-accent">Tăi</span></h2>
+    <p class="section-subtitle">
+      Certificați internațional, pasionați și dedicați 100% progresului fiecărui client.
+    </p>
+  </div>
+  <div class="antrenori-grid">
+    <div class="antrenor-card reveal">
+      <div class="antrenor-photo antrenor-photo-1">
+        <div class="antrenor-info">
+          <div class="antrenor-name">Andrei Coman</div>
+          <div class="antrenor-role">Head Coach · Fondator</div>
+        </div>
+      </div>
+      <div class="antrenor-overlay">
+        <p class="antrenor-desc">
+          Fost halterofil de performanță, campion regional 2010–2012.
+          Certificat NASM-CPT și Precision Nutrition. Specializat în forță și hipertrofie.
+        </p>
+        <div class="antrenor-spec">
+          <span class="spec-tag">Powerlifting</span>
+          <span class="spec-tag">Nutriție</span>
+          <span class="spec-tag">Bodybuilding</span>
+        </div>
+      </div>
+    </div>
+    <div class="antrenor-card reveal reveal-delay-2">
+      <div class="antrenor-photo antrenor-photo-2">
+        <div class="antrenor-info">
+          <div class="antrenor-name">Diana Moldovan</div>
+          <div class="antrenor-role">Instructor Yoga & Wellness</div>
+        </div>
+      </div>
+      <div class="antrenor-overlay">
+        <p class="antrenor-desc">
+          Instructoare RYT-500 cu formare în India și Austria.
+          Conduce clasele de Yoga, Pilates și Mindfulness de 7 ani.
+        </p>
+        <div class="antrenor-spec">
+          <span class="spec-tag">Yoga Hatha</span>
+          <span class="spec-tag">Pilates</span>
+          <span class="spec-tag">Mindfulness</span>
+        </div>
+      </div>
+    </div>
+    <div class="antrenor-card reveal reveal-delay-4">
+      <div class="antrenor-photo antrenor-photo-3">
+        <div class="antrenor-info">
+          <div class="antrenor-name">Radu Nica</div>
+          <div class="antrenor-role">CrossFit & HIIT Coach</div>
+        </div>
+      </div>
+      <div class="antrenor-overlay">
+        <p class="antrenor-desc">
+          Certificat CrossFit Level-2 și ACSM. Participant la CrossFit Opens.
+          Specializat în antrenamente funcționale și recuperare sportivă.
+        </p>
+        <div class="antrenor-spec">
+          <span class="spec-tag">CrossFit</span>
+          <span class="spec-tag">HIIT</span>
+          <span class="spec-tag">Recuperare</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABONAMENTE ═══ -->
+<section id="abonamente">
+  <div class="section-header reveal" style="text-align:center;">
+    <span class="section-label">Prețuri</span>
+    <h2 class="section-title">Alege <span class="text-accent">Abonamentul</span></h2>
+    <p class="section-subtitle" style="margin: 0 auto;">
+      Fără contracte ascunse, fără taxe de înrolare. Plătești și antrenezi.
+    </p>
+  </div>
+  <div class="abonamente-grid">
+    <div class="abonament-card reveal">
+      <div class="abonament-header">
+        <div class="abonament-name">Lunar</div>
+        <div class="abonament-price">
+          <span class="currency">RON</span> 170 <span class="period">/ lună</span>
+        </div>
+      </div>
+      <div class="abonament-body">
+        <ul class="abonament-features">
+          <li>Acces sală cardio & free weights</li>
+          <li>Program L–V, 07:00–22:00</li>
+          <li>Vestiar + dușuri</li>
+          <li>Wi-Fi în sală</li>
+          <li class="disabled">Clase de grup incluse</li>
+          <li class="disabled">Personal training 1x/lună</li>
+          <li class="disabled">Analiză corporală</li>
+        </ul>
+        <a href="#contact" class="btn-outline" style="display:block;text-align:center;">Alege Lunar</a>
+      </div>
+    </div>
+
+    <div class="abonament-card featured reveal reveal-delay-2">
+      <div class="featured-badge">⚡ Cel mai popular</div>
+      <div class="abonament-header">
+        <div class="abonament-name">Trimestrial</div>
+        <div class="abonament-price">
+          <span class="currency">RON</span> 420 <span class="period">/ 3 luni</span>
+        </div>
+      </div>
+      <div class="abonament-body">
+        <ul class="abonament-features">
+          <li>Acces sală completă</li>
+          <li>Program L–D, 06:00–23:00</li>
+          <li>Vestiar + dușuri</li>
+          <li>Wi-Fi în sală</li>
+          <li>2 clase de grup / săptămână</li>
+          <li>Personal training 1x/lună</li>
+          <li class="disabled">Analiză corporală lunară</li>
+        </ul>
+        <a href="#contact" class="btn-primary" style="display:block;text-align:center;">Alege Trimestrial</a>
+      </div>
+    </div>
+
+    <div class="abonament-card reveal reveal-delay-4">
+      <div class="abonament-header">
+        <div class="abonament-name">Anual</div>
+        <div class="abonament-price">
+          <span class="currency">RON</span> 1350 <span class="period">/ an</span>
+        </div>
+      </div>
+      <div class="abonament-body">
+        <ul class="abonament-features">
+          <li>Acces sală completă</li>
+          <li>Acces 24/7 cu card</li>
+          <li>Vestiar + dușuri</li>
+          <li>Wi-Fi în sală</li>
+          <li>Clase de grup nelimitate</li>
+          <li>Personal training 2x/lună</li>
+          <li>Analiză corporală lunară</li>
+        </ul>
+        <a href="#contact" class="btn-outline" style="display:block;text-align:center;">Alege Anual</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ORAR ═══ -->
+<section id="orar">
+  <div class="section-header reveal">
+    <span class="section-label">Programul claselor</span>
+    <h2 class="section-title">Orar <span class="text-accent">Săptămânal</span></h2>
+    <p class="section-subtitle">Clase de grup incluse în abonamentele Trimestrial și Anual.</p>
+  </div>
+  <div class="orar-grid reveal">
+    <div class="orar-day">
+      <div class="orar-day-header">Lun</div>
+      <div class="orar-slot highlight"><span class="time">07:00</span><span class="class-name">HIIT Matinal</span></div>
+      <div class="orar-slot"><span class="time">10:00</span><span class="class-name">Yoga</span></div>
+      <div class="orar-slot highlight"><span class="time">18:00</span><span class="class-name">CrossFit</span></div>
+      <div class="orar-slot"><span class="time">20:00</span><span class="class-name">Stretching</span></div>
+    </div>
+    <div class="orar-day">
+      <div class="orar-day-header">Mar</div>
+      <div class="orar-slot"><span class="time">08:00</span><span class="class-name">Cycling</span></div>
+      <div class="orar-slot highlight"><span class="time">12:00</span><span class="class-name">Box Fitness</span></div>
+      <div class="orar-slot"><span class="time">19:00</span><span class="class-name">Yoga</span></div>
+      <div class="orar-slot highlight"><span class="time">21:00</span><span class="class-name">HIIT</span></div>
+    </div>
+    <div class="orar-day">
+      <div class="orar-day-header">Mie</div>
+      <div class="orar-slot highlight"><span class="time">07:00</span><span class="class-name">CrossFit</span></div>
+      <div class="orar-slot"><span class="time">10:00</span><span class="class-name">Pilates</span></div>
+      <div class="orar-slot highlight"><span class="time">18:30</span><span class="class-name">Cycling</span></div>
+      <div class="orar-slot"><span class="time">20:00</span><span class="class-name">Stretching</span></div>
+    </div>
+    <div class="orar-day">
+      <div class="orar-day-header">Joi</div>
+      <div class="orar-slot"><span class="time">08:00</span><span class="class-name">Yoga</span></div>
+      <div class="orar-slot highlight"><span class="time">12:00</span><span class="class-name">HIIT</span></div>
+      <div class="orar-slot"><span class="time">19:00</span><span class="class-name">Box Fitness</span></div>
+      <div class="orar-slot highlight"><span class="time">21:00</span><span class="class-name">CrossFit</span></div>
+    </div>
+    <div class="orar-day">
+      <div class="orar-day-header">Vin</div>
+      <div class="orar-slot highlight"><span class="time">07:00</span><span class="class-name">Cycling</span></div>
+      <div class="orar-slot"><span class="time">10:00</span><span class="class-name">Pilates</span></div>
+      <div class="orar-slot highlight"><span class="time">18:00</span><span class="class-name">HIIT</span></div>
+      <div class="orar-slot"><span class="time">20:00</span><span class="class-name">Yoga</span></div>
+    </div>
+    <div class="orar-day">
+      <div class="orar-day-header">Sâm</div>
+      <div class="orar-slot highlight"><span class="time">09:00</span><span class="class-name">CrossFit</span></div>
+      <div class="orar-slot"><span class="time">11:00</span><span class="class-name">Yoga</span></div>
+      <div class="orar-slot highlight"><span class="time">14:00</span><span class="class-name">Box Fitness</span></div>
+      <div class="orar-slot"><span class="time">16:00</span><span class="class-name">Cycling</span></div>
+    </div>
+    <div class="orar-day">
+      <div class="orar-day-header">Dum</div>
+      <div class="orar-slot"><span class="time">10:00</span><span class="class-name">Yoga & Meditație</span></div>
+      <div class="orar-slot highlight"><span class="time">12:00</span><span class="class-name">HIIT Open</span></div>
+      <div class="orar-slot"><span class="time">15:00</span><span class="class-name">Stretching</span></div>
+      <div class="orar-slot" style="opacity:0.4"><span class="time">—</span><span class="class-name">liber</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALE ═══ -->
+<section id="testimoniale">
+  <div class="section-header reveal" style="text-align:center;">
+    <span class="section-label">Comunitatea noastră</span>
+    <h2 class="section-title">Ce spun <span class="text-accent">Membrii</span></h2>
+  </div>
+  <div class="testimoniale-grid">
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">
+        Am slăbit 18 kg în 6 luni cu ajutorul antrenorilor de la PowerZone.
+        Atmosfera e incredibilă, toată lumea te încurajează. Sunt pentru prima dată în viața mea
+        mândru de corpul meu!
+      </p>
+      <div class="testimonial-author">
+        <div class="author-avatar avatar-1">MC</div>
+        <div>
+          <div class="author-name">Mihai Constantin</div>
+          <div class="author-since">Membru din 2022 · Abonament Anual</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">
+        Clasele de yoga cu Diana sunt de-a dreptul terapeutice. Am scăpat de durerile de spate
+        cronice după 3 luni. Sala e curată, echipamentele sunt noi și personalul extrem de prietenos.
+      </p>
+      <div class="testimonial-author">
+        <div class="author-avatar avatar-2">RP</div>
+        <div>
+          <div class="author-name">Raluca Pop</div>
+          <div class="author-since">Membră din 2021 · Abonament Trimestrial</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-4">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">
+        Am încercat multe săli în Cluj, dar PowerZone e pe altă planetă. Radu știe exact
+        cum să te împingă dincolo de limite fără să te accidentezi. Rezultatele vorbesc de la sine.
+      </p>
+      <div class="testimonial-author">
+        <div class="author-avatar avatar-3">BG</div>
+        <div>
+          <div class="author-name">Bogdan Gheorghe</div>
+          <div class="author-since">Membru din 2020 · Abonament Anual</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="section-header reveal">
+    <span class="section-label">Găsește-ne</span>
+    <h2 class="section-title">Contact & <span class="text-accent">Locație</span></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="contact-info-block">
+        <h3>Adresă</h3>
+        <p>Calea Turzii 45<br>Cluj-Napoca, 400191</p>
+      </div>
+      <div class="contact-info-block">
+        <h3>Telefon</h3>
+        <p><a href="tel:+40742358917">+40 742 358 917</a></p>
+      </div>
+      <div class="contact-info-block">
+        <h3>Email</h3>
+        <p><a href="mailto:contact@powerzone-fitness.ro">contact@powerzone-fitness.ro</a></p>
+      </div>
+      <div class="contact-info-block">
+        <h3>Program</h3>
+        <table class="program-table">
+          <tr>
+            <td>Luni – Vineri</td>
+            <td>06:00 – 23:00</td>
+          </tr>
+          <tr>
+            <td>Sâmbătă</td>
+            <td>08:00 – 21:00</td>
+          </tr>
+          <tr>
+            <td>Duminică</td>
+            <td>09:00 – 18:00</td>
+          </tr>
+          <tr>
+            <td>Acces 24/7</td>
+            <td>Abonament Anual</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+    <div class="map-container reveal reveal-delay-2">
+      <iframe
+        src="https://www.google.com/maps?q=46.7712,23.6236&z=15&output=embed"
+        width="100%" height="380" style="border:0;border-radius:4px;"
+        allowfullscreen="" loading="lazy">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Power<span>Zone</span> Fitness</div>
+      <p class="footer-desc">
+        Sala de sport premium din Cluj-Napoca unde performanța, comunitatea
+        și dedicarea creează transformări reale. Vino să faci parte din echipă.
+      </p>
+      <div class="social-links">
+        <a href="#" class="social-link" title="Facebook">f</a>
+        <a href="#" class="social-link" title="Instagram">ig</a>
+        <a href="#" class="social-link" title="YouTube">▶</a>
+        <a href="#" class="social-link" title="TikTok">♪</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigare</h4>
+      <ul class="footer-links">
+        <li><a href="#despre">Despre noi</a></li>
+        <li><a href="#programe">Programe fitness</a></li>
+        <li><a href="#antrenori">Echipa de antrenori</a></li>
+        <li><a href="#abonamente">Abonamente & prețuri</a></li>
+        <li><a href="#orar">Orar clase</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Programe</h4>
+      <ul class="footer-links">
+        <li><a href="#programe">Forță & Hipertrofie</a></li>
+        <li><a href="#programe">CrossFit & HIIT</a></li>
+        <li><a href="#programe">Yoga & Stretching</a></li>
+        <li><a href="#programe">Cycling Indoor</a></li>
+        <li><a href="#programe">Box & Kickbox Fitness</a></li>
+        <li><a href="#programe">Personal Training</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 PowerZone Fitness Cluj-Napoca · Calea Turzii 45</p>
+    <p style="color: #555; font-size:0.8rem;">Site demo generat automat · Datele sunt fictive</p>
+  </div>
+</footer>
+
+<script>
+  // ── NAV SCROLL ──
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── MOBILE MENU ──
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // ── INTERSECTION OBSERVER (reveal + counters) ──
+  const revealEls = document.querySelectorAll('.reveal');
+  const counterEls = document.querySelectorAll('.counter');
+  let countersStarted = false;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  revealEls.forEach(el => observer.observe(el));
+
+  // ── COUNT-UP ANIMATION ──
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !countersStarted) {
+        countersStarted = true;
+        counterEls.forEach(counter => {
+          const target = parseInt(counter.getAttribute('data-target'));
+          const duration = 1800;
+          const step = target / (duration / 16);
+          let current = 0;
+          const timer = setInterval(() => {
+            current += step;
+            if (current >= target) {
+              current = target;
+              clearInterval(timer);
+            }
+            counter.textContent = Math.floor(current).toLocaleString('ro-RO');
+          }, 16);
+        });
+        statsObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const statsSection = document.getElementById('stats');
+  if (statsSection) statsObserver.observe(statsSection);
+</script>
+</body>
+</html>
